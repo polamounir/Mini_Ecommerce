@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Store</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 1. Filtering & Sorting Div -->
+  <div class="controls-div">
+    <div class="filter-group">
+      <div class="field">
+        <label for="searchInput">Search</label>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search products..."
+        />
+      </div>
+
+      <div class="field">
+        <label for="categoryFilter">Category</label>
+        <select id="categoryFilter">
+          <option value="all">All Categories</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="minPrice">Min Price ($)</label>
+        <input type="number" id="minPrice" min="0" placeholder="0" />
+      </div>
+
+      <div class="field">
+        <label for="maxPrice">Max Price ($)</label>
+        <input type="number" id="maxPrice" min="0" placeholder="Any" />
+      </div>
+
+      <div>
+        <button id="applyFiltersBtn" type="button">Apply Filters</button>
+      </div>
+    </div>
+
+    <div class="sort-group">
+      <span>Sort By:</span>
+      <button id="sortPriceBtn" type="button" data-sort="price">Price</button>
+      <button id="sortRateBtn" type="button" data-sort="rate">Rate</button>
+      <button id="sortNameBtn" type="button" data-sort="name">Name</button>
+    </div>
+  </div>
+
+  <!-- 2. Cart Items Div -->
+  <div class="cart-div">
+    <h2>Cart Items</h2>
+    <div id="cartItems" class="cart-items">
+      <p class="empty-msg">Your cart is empty.</p>
+    </div>
+    <div class="cart-summary">
+      <p>Total Quantity: <span id="totalQty">0</span></p>
+      <p>Total Price: <span id="totalPrice">$0.00</span></p>
+    </div>
+  </div>
+
+  <!-- 3. Products Section with Pagination -->
+  <section class="products-section">
+    <h2>Products</h2>
+    <div id="productGrid" class="product-grid"></div>
+
+    <div id="pagination" class="pagination">
+      <button id="prevPageBtn" type="button">Prev</button>
+      <div id="numericPagination" class="numeric-pagination"></div>
+      <button id="nextPageBtn" type="button">Next</button>
+    </div>
+  </section>
+
+  <!-- 4. Product Details Modal -->
+  <div id="productModal" class="modal-overlay" hidden>
+    <div
+      class="modal-content"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalProductName"
+    >
+      <button
+        id="closeModalBtn"
+        class="close-modal-btn"
+        type="button"
+        aria-label="Close modal"
+      >
+        &times;
+      </button>
+      <img id="modalProductImage" src="" alt="" class="modal-image" />
+      <h2 id="modalProductName">Product Name</h2>
+      <p>Category: <span id="modalProductCategory"></span></p>
+      <p>Rate: <span id="modalProductRate"></span></p>
+      <p>Price: <span id="modalProductPrice"></span></p>
+      <p id="modalProductDescription"></p>
+      <div class="modal-actions">
+        <label for="modalQuantity">Quantity:</label>
+        <input type="number" id="modalQuantity" min="1" value="1" />
+        <button id="modalAddToCartBtn" class="add-to-cart-btn" type="button">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
